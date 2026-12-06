@@ -8,7 +8,7 @@ const { i18n, lineAngle, indexAt, belt, isIdentity, cubeCharges, boundaryFlux, h
 const sel = $('langSelect');
 function setLang(l) {
   const d = i18n[l]; document.documentElement.lang = l;
-  const map = { t_title:'title', t_sub:'sub', t_warn:'warn', t_m1:'m1', t_m1d:'m1d', t_idx:'idx', t_sum:'sum', t_m2:'m2', t_m2d:'m2d', t_ang:'ang', t_quat:'quat', t_mat:'mat', t_stM1:'stM', t_stP1:'stP', t_stM2:'stM', t_src:'src', t_m3:'m3', t_m3d:'m3d', t_cen:'cen', t_anti:'anti', t_qin:'qin', t_flx:'flx', t_stM3:'stM', t_stP3:'stP', t_m4:'m4', t_m4d:'m4d', t_ela:'ela', t_elb:'elb', t_conm:'conm', t_rots:'rots', t_stM4:'stM', t_stP4:'stP' };
+  const map = { t_title:'title', t_sub:'sub', t_warn:'warn', t_m1:'m1', t_m1d:'m1d', t_idx:'idx', t_sum:'sum', t_m2:'m2', t_m2d:'m2d', t_ang:'ang', t_quat:'quat', t_mat:'mat', t_stM1:'stM', t_stP1:'stP', t_stM2:'stM', t_src:'src', t_m3:'m3', t_m3d:'m3d', t_cen:'cen', t_anti:'anti', t_qin:'qin', t_flx:'flx', t_stM3:'stM', t_stP3:'stP', t_m4:'m4', t_m4d:'m4d', t_ela:'ela', t_elb:'elb', t_conm:'conm', t_rots:'rots', t_stM4:'stM', t_stP4:'stP', t_v1:'v1', t_v2:'v2', t_v3:'v3', t_v4:'v4', t_leg:'leg' };
   for (const id in map) $(id).textContent = d[map[id]];
   draw2(); draw3(); draw4();
 }
@@ -47,18 +47,21 @@ function draw3() {
   $('o_qin').textContent = Q.reduce((a, b) => a + b, 0).toFixed(3); $('o_flx').textContent = boundaryFlux(n, L).toFixed(3);
 }
 $('cx').addEventListener('input', draw3); $('anti').addEventListener('change', draw3);
-function frame(g, ox, oy, R, color, w) {
+function frame(g, ox, oy, R, color, w, lab) {
   g.lineWidth = w;
   for (let c = 0; c < 3; c++) {
     const v = [R[0][c], R[1][c], R[2][c]]; g.strokeStyle = color || ['#ef4444', '#22c55e', '#3b82f6'][c];
-    g.beginPath(); g.moveTo(ox, oy); g.lineTo(ox + 60 * (v[0] - 0.45 * v[2]), oy - 60 * (v[1] - 0.45 * v[2])); g.stroke();
+    const tx = ox + 60 * (v[0] - 0.45 * v[2]), ty = oy - 60 * (v[1] - 0.45 * v[2]);
+    g.beginPath(); g.moveTo(ox, oy); g.lineTo(tx, ty); g.stroke();
+    if (lab) { g.fillStyle = g.strokeStyle; g.font = '12px monospace'; g.fillText('xyz'[c], tx + 4, ty - 4); }
   }
 }
 function draw4() {
   const A = Q8[+$('qa').value], B = Q8[+$('qb').value], ab = qmul(A, B), ba = qmul(B, A);
   const cm = q8Index(qmul(ab, qconj(ba))), g = $('c4').getContext('2d'), I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
   g.clearRect(0, 0, 520, 200);
-  for (const [ox, q] of [[130, ab], [390, ba]]) { frame(g, ox, 110, I, '#475569', 1); frame(g, ox, 110, quatToMatrix(q), null, 3); }
+  for (const [ox, q] of [[130, ab], [390, ba]]) { frame(g, ox, 110, I, '#475569', 1); frame(g, ox, 110, quatToMatrix(q), null, 3, true); }
+  g.fillStyle = '#94a3b8'; g.font = '13px monospace'; g.fillText('a·b', 120, 22); g.fillText('b·a', 380, 22);
   const l = i18n[sel.value], same = quatToMatrix(ab).every((r, i) => r.every((v, j) => Math.abs(v - quatToMatrix(ba)[i][j]) < 1e-9));
   $('o_ab').textContent = Q8N[q8Index(ab)]; $('o_ba').textContent = Q8N[q8Index(ba)]; $('o_conm').textContent = Q8N[cm]; $('o_rots').textContent = same ? l.yes : l.no;
 }

@@ -10,7 +10,7 @@ Atlas didáctico, visual y de cero dependencias sobre la matemática detrás del
 3. **Erizo y ley de Gauss en una red:** carga entera por cubo (Berg–Lüscher); carga dentro = flujo por el borde. Contrastado con el código de Duda.
 4. **Grupo Q8 y defectos de línea:** las rotaciones de π conmutan, sus cuaterniones no (ij = k, ji = −k). Tabla contrastada con el código de Duda.
 
-Cada módulo separa la **matemática estándar** de la **identificación propuesta por LdGS** (condicional).
+Cada módulo declara su base (código v2.9, texto v5.5 del paper) y lo que el propio autor marca como abierto o exploratorio, y separa la **matemática estándar** de la **identificación propuesta por LdGS** (condicional).
 
 ## Aviso
 LdGS es un programa de investigación abierto, redactado con ayuda de IA y sin revisión externa. Este repo es material educativo independiente y original; no está avalado por el autor. Fuentes y agradecimientos: [FUENTES.md](FUENTES.md).

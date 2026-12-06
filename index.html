@@ -14,7 +14,7 @@ select{background:#000;color:#e2e8f0;border:1px solid #334155;padding:4px 8px;fo
 section{background:#111827;border:1px solid #1e293b;border-radius:4px;padding:14px;margin:16px 0}
 h2{font-size:1rem;margin:0 0 6px}p{color:#94a3b8;font-size:.85rem}canvas{width:100%;max-width:520px;background:#020617;border:1px solid #334155;border-radius:4px}
 input[type=range]{width:100%;accent-color:#22c55e}.chip{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;margin-right:6px}
-.ok{background:#14532d}.pr{background:#78350f}a{color:#22c55e}
+.ok{background:#14532d}.pr{background:#78350f}a{color:#22c55e}.ver{font-size:.78rem;color:#64748b;border-top:1px dashed #334155;padding-top:6px}
 footer{margin-top:30px;border-top:1px solid #1e293b;padding-top:10px;text-align:center;font-size:.8rem}
 </style></head><body>
 <div class="motto-bar">«Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»</div>
@@ -22,18 +22,23 @@ footer{margin-top:30px;border-top:1px solid #1e293b;padding-top:10px;text-align:
 <select id="langSelect"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option></select></header>
 <h1 id="t_title"></h1><p id="t_sub"></p><div class="warn" id="t_warn"></div>
 <section><h2 id="t_m1"></h2><span class="chip ok" id="t_stM1"></span><span class="chip pr" id="t_stP1"></span><p id="t_m1d"></p>
+<p class="ver" id="t_v1"></p>
 <canvas id="c1" width="520" height="360"></canvas><p><b id="t_idx"></b>: <span id="o_idx"></span> · <b id="t_sum"></b>: <span id="o_sum"></span></p></section>
 <section><h2 id="t_m2"></h2><span class="chip ok" id="t_stM2"></span><p id="t_m2d"></p>
+<p class="ver" id="t_v2"></p>
 <input type="range" id="ang" min="0" max="720" value="0" step="1"><canvas id="c2" width="520" height="220"></canvas>
 <p><b id="t_ang"></b>: <span id="o_ang"></span>° · <b id="t_quat"></b>: <span id="o_q"></span> · <b id="t_mat"></b>: <span id="o_mat"></span></p></section>
 <section><h2 id="t_m3"></h2><span class="chip ok" id="t_stM3"></span><span class="chip pr" id="t_stP3"></span><p id="t_m3d"></p>
+<p class="ver" id="t_v3"></p>
 <label><span id="t_cen"></span>: <input type="range" id="cx" min="-3" max="11" value="4" step="1"></label>
 <label><input type="checkbox" id="anti"> <span id="t_anti"></span></label>
 <canvas id="c3" width="400" height="400"></canvas>
 <p><b id="t_qin"></b>: <span id="o_qin"></span> · <b id="t_flx"></b>: <span id="o_flx"></span></p></section>
 <section><h2 id="t_m4"></h2><span class="chip ok" id="t_stM4"></span><span class="chip pr" id="t_stP4"></span><p id="t_m4d"></p>
+<p class="ver" id="t_v4"></p>
 <label><span id="t_ela"></span>: <select id="qa"></select></label> <label><span id="t_elb"></span>: <select id="qb"></select></label>
 <canvas id="c4" width="520" height="200"></canvas>
+<p id="t_leg"></p>
 <p>a·b = <span id="o_ab"></span> · b·a = <span id="o_ba"></span> · <b id="t_conm"></b>: <span id="o_conm"></span> · <b id="t_rots"></b>: <span id="o_rots"></span></p></section>
 <p><a href="FUENTES.md" id="t_src"></a></p>
 <footer>© 2026 Pedro Sordo Martínez</footer>
