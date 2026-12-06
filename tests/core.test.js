@@ -70,3 +70,13 @@ test('contraste con el código de Duda: tabla de multiplicación de Q8 idéntica
   assert.deepStrictEqual(f.elems, Q8);
   for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) assert.strictEqual(q8Index(qmul(Q8[a], Q8[b])), f.table[a][b]);
 });
+
+test('Libro de fallos: 6 entradas con página, estado válido y textos en los tres idiomas', () => {
+  const { i18n, ENTRIES, filterEntries } = require('../js/core.js');
+  assert.strictEqual(ENTRIES.length, 6);
+  for (const [k, st, pg] of ENTRIES) {
+    assert.ok('FOI'.includes(st)); assert.ok(/^\d+(, \d+)*$/.test(pg));
+    for (const l of ['es', 'en', 'fr']) { assert.ok(i18n[l][k + 't'].length > 3); assert.ok(i18n[l][k + 'x'].length > 20); }
+  }
+  assert.deepStrictEqual(['F', 'O', 'I'].map(f => filterEntries(f).length), [3, 2, 1]); assert.strictEqual(filterEntries('all').length, 6);
+});

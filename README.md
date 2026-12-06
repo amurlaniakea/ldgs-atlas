@@ -4,11 +4,12 @@ Atlas didáctico, visual y de cero dependencias sobre la matemática detrás del
 
 **Demo:** https://amurlaniakea.github.io/ldgs-atlas/
 
-## Módulos (v0.3)
+## Módulos (v0.4)
 1. **Spin ½:** campo de líneas con cuatro defectos de índice ½ (bola peluda).
 2. **Truco del cinturón:** 2π devuelve la matriz, solo 4π devuelve el cuaternión.
 3. **Erizo y ley de Gauss en una red:** carga entera por cubo (Berg–Lüscher); carga dentro = flujo por el borde. Contrastado con el código de Duda.
 4. **Grupo Q8 y defectos de línea:** las rotaciones de π conmutan, sus cuaterniones no (ij = k, ji = −k). Tabla contrastada con el código de Duda.
+5. **Lo que falla y lo que sigue abierto:** libro de fallos, puntos abiertos y entradas no derivadas que el propio paper (v5.5) registra, parafraseado y con su página del PDF.
 
 Cada módulo declara su base (código v2.9, texto v5.5 del paper) y lo que el propio autor marca como abierto o exploratorio, y separa la **matemática estándar** de la **identificación propuesta por LdGS** (condicional).
 

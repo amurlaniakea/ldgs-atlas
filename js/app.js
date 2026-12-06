@@ -4,13 +4,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 */
 (function () {
 'use strict';
-const { i18n, lineAngle, indexAt, belt, isIdentity, cubeCharges, boundaryFlux, hedgehog, quatToMatrix, qmul, qconj, Q8, Q8N, q8Index } = LDGS, $ = id => document.getElementById(id);
+const { i18n, lineAngle, indexAt, belt, isIdentity, cubeCharges, boundaryFlux, hedgehog, quatToMatrix, qmul, qconj, Q8, Q8N, q8Index, filterEntries } = LDGS, $ = id => document.getElementById(id);
 const sel = $('langSelect');
 function setLang(l) {
   const d = i18n[l]; document.documentElement.lang = l;
-  const map = { t_title:'title', t_sub:'sub', t_warn:'warn', t_m1:'m1', t_m1d:'m1d', t_idx:'idx', t_sum:'sum', t_m2:'m2', t_m2d:'m2d', t_ang:'ang', t_quat:'quat', t_mat:'mat', t_stM1:'stM', t_stP1:'stP', t_stM2:'stM', t_src:'src', t_m3:'m3', t_m3d:'m3d', t_cen:'cen', t_anti:'anti', t_qin:'qin', t_flx:'flx', t_stM3:'stM', t_stP3:'stP', t_m4:'m4', t_m4d:'m4d', t_ela:'ela', t_elb:'elb', t_conm:'conm', t_rots:'rots', t_stM4:'stM', t_stP4:'stP', t_v1:'v1', t_v2:'v2', t_v3:'v3', t_v4:'v4', t_leg:'leg' };
+  const map = { t_title:'title', t_sub:'sub', t_warn:'warn', t_m1:'m1', t_m1d:'m1d', t_idx:'idx', t_sum:'sum', t_m2:'m2', t_m2d:'m2d', t_ang:'ang', t_quat:'quat', t_mat:'mat', t_stM1:'stM', t_stP1:'stP', t_stM2:'stM', t_src:'src', t_m3:'m3', t_m3d:'m3d', t_cen:'cen', t_anti:'anti', t_qin:'qin', t_flx:'flx', t_stM3:'stM', t_stP3:'stP', t_m4:'m4', t_m4d:'m4d', t_ela:'ela', t_elb:'elb', t_conm:'conm', t_rots:'rots', t_stM4:'stM', t_stP4:'stP', t_v1:'v1', t_v2:'v2', t_v3:'v3', t_v4:'v4', t_leg:'leg', t_m5:'m5', t_m5d:'m5d', t_v5:'v5', t_fa:'fa', t_stF:'stF', t_stO:'stO', t_stI:'stI' };
   for (const id in map) $(id).textContent = d[map[id]];
-  draw2(); draw3(); draw4();
+  draw2(); draw3(); draw4(); draw5();
 }
 function draw1() {
   const c = $('c1'), g = c.getContext('2d'), W = c.width, H = c.height, s = 80; g.clearRect(0, 0, W, H);
@@ -67,6 +67,14 @@ function draw4() {
 }
 for (const id of ['qa', 'qb']) Q8N.forEach((n, i) => { const o = document.createElement('option'); o.value = i; o.textContent = n; $(id).appendChild(o); });
 $('qa').value = 2; $('qb').value = 4; $('qa').addEventListener('change', draw4); $('qb').addEventListener('change', draw4);
+let filt = 'all';
+function draw5() {
+  const l = i18n[sel.value], lab = { F: l.stF, O: l.stO, I: l.stI };
+  $('ledger').innerHTML = filterEntries(filt).map(e => '<div class="ent s' + e[1] + '"><b>' + l[e[0] + 't'] + '</b> · ' + lab[e[1]] + ' · <small>' + l.pgl + ' ' + e[2] + '</small><br>' + l[e[0] + 'x'] + '</div>').join('');
+}
+for (const id of ['t_fa', 't_stF', 't_stO', 't_stI']) $(id).addEventListener('click', ev => {
+  filt = $(id).dataset ? $(id).dataset.f : 'all'; for (const o of ['t_fa', 't_stF', 't_stO', 't_stI']) $(o).classList && $(o).classList.toggle('on', o === id); draw5();
+});
 sel.addEventListener('change', () => setLang(sel.value)); $('ang').addEventListener('input', draw2);
 draw1(); setLang('es');
 })();
