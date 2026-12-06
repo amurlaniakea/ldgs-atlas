@@ -41,6 +41,7 @@ La matemática que se enseña descansa en literatura formal y revisada (Mermin, 
 index.html        página con los cinco módulos
 js/core.js        matemática y textos (ES/EN/FR), sin DOM
 js/app.js         interfaz y dibujo en canvas
+tools/            render-static.js: rellena el HTML estático desde core.js (node tools/render-static.js)
 tests/            pruebas con node:test y datos de contraste con el código de Duda
 ```
 

@@ -4,6 +4,9 @@ SPDX-FileCopyrightText: 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LDGS Atlas</title>
+<meta name="description" content="Atlas didáctico: la matemática detrás del programa LdGS (Duda)">
+<meta property="og:title" content="LDGS Atlas"><meta property="og:description" content="Atlas didáctico: la matemática detrás del programa LdGS (Duda)"><meta property="og:type" content="website"><meta property="og:url" content="https://amurlaniakea.github.io/ldgs-atlas/">
+<link rel="canonical" href="https://amurlaniakea.github.io/ldgs-atlas/"><meta name="theme-color" content="#0b0f19">
 <style>
 body{background:#0b0f19;color:#e2e8f0;font-family:monospace;margin:0;padding:20px;max-width:900px;margin:auto}
 .motto-bar{text-align:center;color:#94a3b8;font-size:.9rem;padding-bottom:12px;border-bottom:1px solid #1e293b;margin-bottom:12px}
@@ -14,35 +17,44 @@ select{background:#000;color:#e2e8f0;border:1px solid #334155;padding:4px 8px;fo
 section{background:#111827;border:1px solid #1e293b;border-radius:4px;padding:14px;margin:16px 0}
 h2{font-size:1rem;margin:0 0 6px}p{color:#94a3b8;font-size:.85rem}canvas{width:100%;max-width:520px;background:#020617;border:1px solid #334155;border-radius:4px}
 input[type=range]{width:100%;accent-color:#22c55e}.chip{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;margin-right:6px}
-.ok{background:#14532d}.pr{background:#78350f}a{color:#22c55e}.ent{border-left:3px solid;padding:6px 10px;margin:8px 0;background:#0f172a;font-size:.85rem}.ent small{color:#64748b}.sF{border-color:#ef4444}.sO{border-color:#f59e0b}.sI{border-color:#3b82f6}.fb{background:#000;color:#e2e8f0;border:1px solid #334155;padding:4px 10px;font-family:monospace;border-radius:4px;cursor:pointer;margin-right:4px}.fb.on{border-color:#22c55e}.ver{font-size:.78rem;color:#64748b;border-top:1px dashed #334155;padding-top:6px}
+.ok{background:#14532d}.pr{background:#78350f}a{color:#22c55e}.ent{border-left:3px solid;padding:6px 10px;margin:8px 0;background:#0f172a;font-size:.85rem}.ent small{color:#64748b}.sF{border-color:#ef4444}.sO{border-color:#f59e0b}.sI{border-color:#3b82f6}.fb{background:#000;color:#e2e8f0;border:1px solid #334155;padding:4px 10px;font-family:monospace;border-radius:4px;cursor:pointer;margin-right:4px}.fb.on{border-color:#22c55e}details{background:#111827;border:1px solid #1e293b;border-radius:4px;padding:8px 14px;margin:16px 0}summary{cursor:pointer;font-weight:bold}dt{color:#22c55e;margin-top:8px}dd{margin:2px 0 0;color:#94a3b8;font-size:.85rem}.ver{font-size:.78rem;color:#64748b;border-top:1px dashed #334155;padding-top:6px}
 footer{margin-top:30px;border-top:1px solid #1e293b;padding-top:10px;text-align:center;font-size:.8rem}
 </style></head><body>
 <div class="motto-bar">«Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»</div>
 <header><div><span class="mago">MagoPredator</span> <span class="spain">SPAIN</span></div>
 <select id="langSelect"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option></select></header>
-<h1 id="t_title"></h1><p id="t_sub"></p><div class="warn" id="t_warn"></div>
-<section><h2 id="t_m1"></h2><span class="chip ok" id="t_stM1"></span><span class="chip pr" id="t_stP1"></span><p id="t_m1d"></p>
-<p class="ver" id="t_v1"></p>
-<canvas id="c1" width="520" height="360"></canvas><p><b id="t_idx"></b>: <span id="o_idx"></span> · <b id="t_sum"></b>: <span id="o_sum"></span></p></section>
-<section><h2 id="t_m2"></h2><span class="chip ok" id="t_stM2"></span><p id="t_m2d"></p>
-<p class="ver" id="t_v2"></p>
-<input type="range" id="ang" min="0" max="720" value="0" step="1"><canvas id="c2" width="520" height="220"></canvas>
-<p><b id="t_ang"></b>: <span id="o_ang"></span>° · <b id="t_quat"></b>: <span id="o_q"></span> · <b id="t_mat"></b>: <span id="o_mat"></span></p></section>
-<section><h2 id="t_m3"></h2><span class="chip ok" id="t_stM3"></span><span class="chip pr" id="t_stP3"></span><p id="t_m3d"></p>
-<p class="ver" id="t_v3"></p>
-<label><span id="t_cen"></span>: <input type="range" id="cx" min="-3" max="11" value="4" step="1"></label>
-<label><input type="checkbox" id="anti"> <span id="t_anti"></span></label>
+<h1 id="t_title">LDGS Atlas</h1><p id="t_sub">Atlas didáctico: la matemática detrás del programa LdGS (Duda)</p><div class="warn" id="t_warn">Material educativo independiente y original. El programa LdGS es una propuesta abierta, redactada con ayuda de IA y sin revisión externa; no es física establecida. No avalado por el autor.</div>
+<details><summary id="t_gl">Glosario para empezar</summary><dl>
+<dt id="t_g1t">Nemático biaxial</dt><dd id="t_g1x">Cristal líquido cuyas moléculas se alinean sin orden de posición. En el caso biaxial los tres ejes perpendiculares son distintos entre sí, así que el orden se describe con un marco de tres ejes y no con una sola dirección.</dd>
+<dt id="t_g2t">Campo de líneas</dt><dd id="t_g2x">En cada punto hay una dirección sin sentido: una flecha y su opuesta cuentan como lo mismo. Por eso los índices pueden ser semienteros, como ½.</dd>
+<dt id="t_g3t">Defecto topológico</dt><dd id="t_g3x">Punto o línea donde el orden no se puede definir y que no desaparece con deformaciones suaves del campo; solo puede aniquilarse junto a otro de carga opuesta.</dd>
+<dt id="t_g4t">Erizo</dt><dd id="t_g4x">Defecto puntual en el que el campo apunta hacia fuera en todas las direcciones desde un punto. Su carga es el número de veces que el campo cubre la esfera que lo rodea.</dd>
+<dt id="t_g5t">Índice</dt><dd id="t_g5x">Número de vueltas que da el campo (o la línea) al recorrer un lazo alrededor de un defecto. Para líneas puede valer ½.</dd>
+<dt id="t_g6t">Cuaternión</dt><dd id="t_g6x">Número de cuatro componentes que codifica una rotación en el espacio. Un cuaternión y su opuesto dan la misma rotación; por eso hacen falta 4π para volver al cuaternión inicial.</dd>
+</dl></details>
+
+<section><h2 id="t_m1">1 · Spin ½: cuatro defectos de índice ½</h2><span class="chip ok" id="t_stM1">Matemática estándar</span><span class="chip pr" id="t_stP1">Identificación del programa LdGS: propuesta (condicional)</span><p id="t_m1d">Campo de líneas (eje menor) alrededor de un erizo, en coordenada estereográfica. Teorema de la bola peluda: los índices suman 2.</p>
+<p class="ver" id="t_v1">Base: v5.5, PDF p. 52 («Four half-lines», S): un eje del marco es un campo de líneas tangente a S² con índice total 2, genéricamente cuatro defectos de índice ½. El campo mostrado es un ejemplo ilustrativo, no el mínimo de energía: para un cascarón nemático de una constante el paper sitúa los cuatro defectos en los vértices de un tetraedro.</p>
+<canvas id="c1" width="520" height="360"></canvas><p><b id="t_idx">Índices (norte, sur, +x, −x)</b>: <span id="o_idx"></span> · <b id="t_sum">Suma</b>: <span id="o_sum"></span></p></section>
+<section><h2 id="t_m2">2 · Truco del cinturón: 2π no basta, hace falta 4π</h2><span class="chip ok" id="t_stM2">Matemática estándar</span><p id="t_m2d">La rotación vuelve a su matriz en 2π, pero el cuaternión cambia de signo; solo regresa en 4π.</p>
+<p class="ver" id="t_v2">Matemática estándar. En la v5.5 (PDF p. 347) el autor retira una versión anterior que usaba la relación del cinturón para derivar el signo de espín-estadística: haría falta un espacio de configuraciones con cintas, aún sin derivar. Este módulo solo enseña la matemática, no esa derivación.</p>
+<input type="range" id="ang" min="0" max="720" value="0" step="1"> <button class="fb" id="play">▶ Reproducir</button><canvas id="c2" width="520" height="220"></canvas>
+<p><b id="t_ang">Ángulo</b>: <span id="o_ang"></span>° · <b id="t_quat">Cuaternión</b>: <span id="o_q"></span> · <b id="t_mat">Matriz = identidad</b>: <span id="o_mat"></span></p></section>
+<section><h2 id="t_m3">3 · Erizo y ley de Gauss en una red</h2><span class="chip ok" id="t_stM3">Matemática estándar</span><span class="chip pr" id="t_stP3">Identificación del programa LdGS: propuesta (condicional)</span><p id="t_m3d">Director en una red cúbica: cada cubo tiene una carga entera (ángulo sólido de Berg–Lüscher). La carga dentro de la caja es igual al flujo por su borde.</p>
+<p class="ver" id="t_v3">Base: Cálculo 3 de Duda (código v2.9; v5.5, Fig. 110, PDF p. 315). Que dF cuenta los erizos de forma exacta es matemática comprobada aquí; la lectura física (fotón, plasma de monopolos) es exploratoria según el propio autor.</p>
+<label><span id="t_cen">Posición x del centro</span>: <input type="range" id="cx" min="-3" max="11" value="4" step="1"></label>
+<label><input type="checkbox" id="anti"> <span id="t_anti">anti-erizo (carga −1)</span></label>
 <canvas id="c3" width="400" height="400"></canvas>
-<p><b id="t_qin"></b>: <span id="o_qin"></span> · <b id="t_flx"></b>: <span id="o_flx"></span></p></section>
-<section><h2 id="t_m4"></h2><span class="chip ok" id="t_stM4"></span><span class="chip pr" id="t_stP4"></span><p id="t_m4d"></p>
-<p class="ver" id="t_v4"></p>
-<label><span id="t_ela"></span>: <select id="qa"></select></label> <label><span id="t_elb"></span>: <select id="qb"></select></label>
+<p><b id="t_qin">Carga dentro</b>: <span id="o_qin"></span> · <b id="t_flx">Flujo por el borde / 4π</b>: <span id="o_flx"></span></p></section>
+<section><h2 id="t_m4">4 · Grupo Q8: los defectos de línea no conmutan</h2><span class="chip ok" id="t_stM4">Matemática estándar</span><span class="chip pr" id="t_stP4">Identificación del programa LdGS: propuesta (condicional)</span><p id="t_m4d">Los defectos de línea de un nemático biaxial se clasifican por Q8. Las rotaciones de π conmutan, pero sus cuaterniones no: ij = k y ji = −k.</p>
+<p class="ver" id="t_v4">Base: líneas Q8 de la v5.5 (PDF pp. 4 y 245). El paper matiza que el grupo de líneas depende del exterior: con uno uniaxial se fusionan clases (Z2 × Z2) y solo uno totalmente biaxial conserva todas; aquí solo se enseña Q8.</p>
+<label><span id="t_ela">Elemento a</span>: <select id="qa"></select></label> <label><span id="t_elb">Elemento b</span>: <select id="qb"></select></label>
 <canvas id="c4" width="520" height="200"></canvas>
-<p id="t_leg"></p>
-<p>a·b = <span id="o_ab"></span> · b·a = <span id="o_ba"></span> · <b id="t_conm"></b>: <span id="o_conm"></span> · <b id="t_rots"></b>: <span id="o_rots"></span></p></section>
-<section><h2 id="t_m5"></h2><p id="t_m5d"></p><p class="ver" id="t_v5"></p>
-<div><button class="fb on" data-f="all" id="t_fa"></button><button class="fb" data-f="F" id="t_stF"></button><button class="fb" data-f="O" id="t_stO"></button><button class="fb" data-f="I" id="t_stI"></button></div>
+<p id="t_leg">Rojo, verde y azul: ejes x, y, z del marco tras la operación. Gris: marco sin rotar.</p>
+<p>a·b = <span id="o_ab"></span> · b·a = <span id="o_ba"></span> · <b id="t_conm">Conmutador</b>: <span id="o_conm"></span> · <b id="t_rots">Misma rotación</b>: <span id="o_rots"></span></p></section>
+<section><h2 id="t_m5">5 · Lo que falla y lo que sigue abierto</h2><p id="t_m5d">El propio paper registra sus fracasos: el 5 de diciembre la acción mínima y las doce rutas de la fila rechazada del tablero se probaron y se descartaron. Así se lee una propuesta honesta.</p><p class="ver" id="t_v5">Todo sale de la v5.5, parafraseado y con la página del PDF de cada pasaje (no la numeración impresa). Verifica siempre en el original.</p>
+<div><button class="fb on" data-f="all" id="t_fa">Todo</button><button class="fb" data-f="F" id="t_stF">Falla / retirado</button><button class="fb" data-f="O" id="t_stO">Abierto</button><button class="fb" data-f="I" id="t_stI">Entrada</button></div>
 <div id="ledger"></div></section>
-<p><a href="FUENTES.md" id="t_src"></a></p>
+<p><a href="FUENTES.md" id="t_src">Fuentes y agradecimientos</a></p>
 <footer>© 2026 Pedro Sordo Martínez</footer>
 <script src="js/core.js"></script><script src="js/app.js"></script></body></html>

@@ -80,3 +80,17 @@ test('Libro de fallos: 6 entradas con página, estado válido y textos en los tr
   }
   assert.deepStrictEqual(['F', 'O', 'I'].map(f => filterEntries(f).length), [3, 2, 1]); assert.strictEqual(filterEntries('all').length, 6);
 });
+
+test('HTML estático: cada texto de TMAP coincide con i18n.es y la descripción meta (SEO)', () => {
+  const { TMAP, i18n } = require('../js/core.js'), h = require('node:fs').readFileSync(__dirname + '/../index.html', 'utf8');
+  const dec = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  for (const [id, key] of Object.entries(TMAP)) {
+    const m = new RegExp('<[a-z0-9]+[^>]*\\bid="' + id + '"[^>]*>([^<]*)</').exec(h);
+    assert.ok(m, 'falta ' + id); assert.strictEqual(dec(m[1]), i18n.es[key], id);
+  }
+  assert.ok(h.includes('<meta name="description" content="' + i18n.es.sub + '">'));
+});
+test('Glosario: 6 términos con título y definición en los tres idiomas', () => {
+  const { i18n } = require('../js/core.js');
+  for (const l of ['es', 'en', 'fr']) for (let n = 1; n <= 6; n++) { assert.ok(i18n[l]['g' + n + 't'].length > 2); assert.ok(i18n[l]['g' + n + 'x'].length > 30); }
+});

@@ -4,12 +4,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 */
 (function () {
 'use strict';
-const { i18n, lineAngle, indexAt, belt, isIdentity, cubeCharges, boundaryFlux, hedgehog, quatToMatrix, qmul, qconj, Q8, Q8N, q8Index, filterEntries } = LDGS, $ = id => document.getElementById(id);
+const { TMAP, i18n, lineAngle, indexAt, belt, isIdentity, cubeCharges, boundaryFlux, hedgehog, quatToMatrix, qmul, qconj, Q8, Q8N, q8Index, filterEntries } = LDGS, $ = id => document.getElementById(id);
 const sel = $('langSelect');
 function setLang(l) {
   const d = i18n[l]; document.documentElement.lang = l;
-  const map = { t_title:'title', t_sub:'sub', t_warn:'warn', t_m1:'m1', t_m1d:'m1d', t_idx:'idx', t_sum:'sum', t_m2:'m2', t_m2d:'m2d', t_ang:'ang', t_quat:'quat', t_mat:'mat', t_stM1:'stM', t_stP1:'stP', t_stM2:'stM', t_src:'src', t_m3:'m3', t_m3d:'m3d', t_cen:'cen', t_anti:'anti', t_qin:'qin', t_flx:'flx', t_stM3:'stM', t_stP3:'stP', t_m4:'m4', t_m4d:'m4d', t_ela:'ela', t_elb:'elb', t_conm:'conm', t_rots:'rots', t_stM4:'stM', t_stP4:'stP', t_v1:'v1', t_v2:'v2', t_v3:'v3', t_v4:'v4', t_leg:'leg', t_m5:'m5', t_m5d:'m5d', t_v5:'v5', t_fa:'fa', t_stF:'stF', t_stO:'stO', t_stI:'stI' };
-  for (const id in map) $(id).textContent = d[map[id]];
+  for (const id in TMAP) $(id).textContent = d[TMAP[id]];
+  updatePlay();
   draw2(); draw3(); draw4(); draw5();
 }
 function draw1() {
@@ -29,7 +29,7 @@ function draw2() {
   g.strokeStyle = '#22c55e'; g.beginPath();
   for (let d = 0; d <= 720; d += 4) { const x = d / 720 * W, y = H / 2 - Math.cos(d * Math.PI / 360) * (H / 2 - 12); d ? g.lineTo(x, y) : g.moveTo(x, y); }
   g.stroke(); g.fillStyle = '#ef4444'; g.beginPath(); g.arc(deg / 720 * W, H / 2 - q[0] * (H / 2 - 12), 6, 0, 7); g.fill();
-  const l = i18n[sel.value]; $('o_ang').textContent = deg; $('o_q').textContent = q.map(v => v.toFixed(3)).join(', ');
+  const l = i18n[sel.value]; $('o_ang').textContent = deg; $('o_q').textContent = q.map(v => (Math.abs(v) < 5e-4 ? 0 : v).toFixed(3)).join(', ');
   $('o_mat').textContent = isIdentity(R, 1e-6) ? l.yes : l.no;
 }
 function draw3() {
@@ -74,6 +74,16 @@ function draw5() {
 }
 for (const id of ['t_fa', 't_stF', 't_stO', 't_stI']) $(id).addEventListener('click', ev => {
   filt = $(id).dataset ? $(id).dataset.f : 'all'; for (const o of ['t_fa', 't_stF', 't_stO', 't_stI']) $(o).classList && $(o).classList.toggle('on', o === id); draw5();
+});
+let raf = 0;
+function updatePlay() { $('play').textContent = i18n[sel.value][raf ? 'stop' : 'play']; }
+function step() {
+  const v = Math.min(720, +$('ang').value + 2); $('ang').value = v; draw2();
+  if (v >= 720) { raf = 0; updatePlay(); } else raf = requestAnimationFrame(step);
+}
+$('play').addEventListener('click', () => {
+  if (raf) { cancelAnimationFrame(raf); raf = 0; } else { if (+$('ang').value >= 720) $('ang').value = 0; raf = requestAnimationFrame(step); }
+  updatePlay();
 });
 sel.addEventListener('change', () => setLang(sel.value)); $('ang').addEventListener('input', draw2);
 draw1(); setLang('es');
