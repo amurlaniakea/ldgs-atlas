@@ -1,0 +1,23 @@
+# LDGS Atlas
+
+Atlas didáctico, visual y de cero dependencias sobre la matemática detrás del programa **LdGS** (Landau–de Gennes–Skyrme) de Jarosław Duda. Interfaz en ES/EN/FR.
+
+**Demo:** https://amurlaniakea.github.io/ldgs-atlas/
+
+## Módulos (v0.1)
+1. **Spin ½:** campo de líneas con cuatro defectos de índice ½ (bola peluda).
+2. **Truco del cinturón:** 2π devuelve la matriz, solo 4π devuelve el cuaternión.
+
+Cada módulo separa la **matemática estándar** de la **identificación propuesta por LdGS** (condicional).
+
+## Aviso
+LdGS es un programa de investigación abierto, redactado con ayuda de IA y sin revisión externa. Este repo es material educativo independiente y original; no está avalado por el autor. Fuentes y agradecimientos: [FUENTES.md](FUENTES.md).
+
+## Pruebas
+`node --test tests/*.test.js`
+
+## Licencia
+AGPL-3.0-or-later. © 2026 Pedro Sordo Martínez
+
+## Cómo citar
+Ver `CITATION.cff` (el DOI se añadirá tras la primera release).
