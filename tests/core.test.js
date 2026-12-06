@@ -25,3 +25,22 @@ test('cinturón: la matriz vuelve en 2π, el cuaternión solo en 4π', () => {
   assert.ok(isIdentity(b.R)); assert.ok(Math.abs(b.q[0] - 1) < 1e-9);
   assert.ok(!isIdentity(belt(Math.PI).R));
 });
+
+test('Gauss en red: erizo = carga +1 en un cubo, anti-erizo = −1, y carga dentro = flujo por el borde', () => {
+  const { cubeCharges, boundaryFlux, hedgehog } = require('../js/core.js'), L = 9;
+  for (const sg of [1, -1]) for (const c of [[4.37, 4.13, 4.13], [1.37, 6.13, 3.13], [-2.63, 4.13, 4.13]]) {
+    const n = hedgehog(L, c, sg), Q = cubeCharges(n, L, false), inside = c[0] > 0 && c[0] < L - 1;
+    Q.forEach(q => assert.ok(Math.abs(q - Math.round(q)) < 1e-9));
+    const tot = Q.reduce((a, b) => a + b, 0);
+    assert.ok(Math.abs(tot - (inside ? sg : 0)) < 1e-9);
+    assert.ok(Math.abs(boundaryFlux(n, L) - tot) < 1e-9);
+    assert.strictEqual(Q.filter(q => Math.round(q) !== 0).length, inside ? 1 : 0);
+  }
+});
+test('contraste con el código de Duda: mismas cargas por cubo en un campo aleatorio periódico (L=4)', () => {
+  const { cubeCharges } = require('../js/core.js'), f = require('./fixtures/duda_charges_L4.json');
+  const Q = cubeCharges(f.n, f.L, true);
+  assert.strictEqual(Q.length, f.Q.length);
+  Q.forEach((q, i) => { assert.ok(Math.abs(q - f.Q[i]) < 1e-9, 'cubo ' + i); assert.ok(Math.abs(q - Math.round(q)) < 1e-9); });
+  assert.ok(f.Q.some(q => q !== 0)); assert.ok(Math.abs(Q.reduce((a, b) => a + b, 0)) < 1e-9);
+});

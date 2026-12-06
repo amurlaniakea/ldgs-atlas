@@ -6,6 +6,8 @@ Este atlas es un material didáctico **original**: no copia texto, figuras ni c�
 - J. Duda, *The Standard Model and gravity as effective LdGS: toward a complete non-perturbative picture*, working paper (Zenodo, CC BY 4.0), registro https://zenodo.org/records/24055914 (v2.9); consultada también la v5.5 (5 dic 2026). Programa de investigación abierto, redactado con ayuda de IA y sin revisión externa; este repo no lo avala como física establecida y **no está avalado por el autor**.
 - J. Duda, *Framework for liquid crystal based particle models*, arXiv:2108.07896.
 
+- Módulo 3: la comprobación cruzada de `tests/fixtures/duda_charges_L4.json` son cargas por cubo calculadas con la función `charges()` de `director_ice3d.py` (código de Duda, v2.9, CC BY 4.0; campo aleatorio con semilla fija, L=4 periódico). Solo es un dato de prueba; el código del atlas es una reescritura propia en JS.
+
 ## Literatura formal en la que se apoya la matemática
 - N. D. Mermin, «The topological theory of defects in ordered media», *Rev. Mod. Phys.* 51, 591 (1979).
 - P.-G. de Gennes y J. Prost, *The Physics of Liquid Crystals*, 2.ª ed., Oxford University Press (1993).
@@ -13,6 +15,7 @@ Este atlas es un material didáctico **original**: no copia texto, figuras ni c�
 - G. S. Adkins, C. R. Nappi y E. Witten, «Static properties of nucleons in the Skyrme model», *Nucl. Phys. B* 228, 552 (1983).
 - B. Berg y M. Lüscher, «Definition and statistical distributions of a topological number in the lattice O(3) σ-model», *Nucl. Phys. B* 190, 412 (1981).
 - G. 't Hooft, *Nucl. Phys. B* 79, 276 (1974) y A. M. Polyakov, *JETP Lett.* 20, 194 (1974): monopolos.
+- A. Van Oosterom y J. Strackee, «The solid angle of a plane triangle», *IEEE Trans. Biomed. Eng.* 30, 125 (1983): fórmula del ángulo sólido de un triángulo esférico.
 - Teorema de la bola peluda (Poincaré–Hopf, Brouwer) y el doble recubrimiento SU(2) → SO(3) (truco del cinturón de Dirac).
 
 ## Agradecimientos

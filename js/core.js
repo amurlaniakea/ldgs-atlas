@@ -8,15 +8,18 @@ const i18n = {
  es: { title:'LDGS Atlas', sub:'Atlas didáctico: la matemática detrás del programa LdGS (Duda)', warn:'Material educativo independiente y original. El programa LdGS es una propuesta abierta, redactada con ayuda de IA y sin revisión externa; no es física establecida. No avalado por el autor.',
   m1:'1 · Spin ½: cuatro defectos de índice ½', m1d:'Campo de líneas (eje menor) alrededor de un erizo, en coordenada estereográfica. Teorema de la bola peluda: los índices suman 2.', idx:'Índices (norte, sur, +x, −x)', sum:'Suma',
   m2:'2 · Truco del cinturón: 2π no basta, hace falta 4π', m2d:'La rotación vuelve a su matriz en 2π, pero el cuaternión cambia de signo; solo regresa en 4π.', ang:'Ángulo', quat:'Cuaternión', mat:'Matriz = identidad', yes:'sí', no:'no',
-  stM:'Matemática estándar', stP:'Identificación del programa LdGS: propuesta (condicional)', src:'Fuentes y agradecimientos' },
+  stM:'Matemática estándar', stP:'Identificación del programa LdGS: propuesta (condicional)', src:'Fuentes y agradecimientos',
+  m3:'3 · Erizo y ley de Gauss en una red', m3d:'Director en una red cúbica: cada cubo tiene una carga entera (ángulo sólido de Berg–Lüscher). La carga dentro de la caja es igual al flujo por su borde.', cen:'Posición x del centro', anti:'anti-erizo (carga −1)', qin:'Carga dentro', flx:'Flujo por el borde / 4π' },
  en: { title:'LDGS Atlas', sub:'Teaching atlas: the mathematics behind the LdGS programme (Duda)', warn:'Independent, original educational material. LdGS is an open proposal, drafted with AI assistance and not externally peer-reviewed; it is not established physics. Not endorsed by the author.',
   m1:'1 · Spin ½: four defects of index ½', m1d:'Line field (minor axis) around a hedgehog, in stereographic coordinates. Hairy-ball theorem: the indices add up to 2.', idx:'Indices (north, south, +x, −x)', sum:'Sum',
   m2:'2 · Belt trick: 2π is not enough, 4π is needed', m2d:'The rotation matrix returns at 2π, but the quaternion flips sign; it only returns at 4π.', ang:'Angle', quat:'Quaternion', mat:'Matrix = identity', yes:'yes', no:'no',
-  stM:'Standard mathematics', stP:'LdGS identification: proposal (conditional)', src:'Sources and acknowledgements' },
+  stM:'Standard mathematics', stP:'LdGS identification: proposal (conditional)', src:'Sources and acknowledgements',
+  m3:'3 · Hedgehog and Gauss law on a lattice', m3d:'Director on a cubic lattice: each cube carries an integer charge (Berg–Lüscher solid angle). The charge inside the box equals the flux through its boundary.', cen:'Centre x position', anti:'anti-hedgehog (charge −1)', qin:'Charge inside', flx:'Boundary flux / 4π' },
  fr: { title:'LDGS Atlas', sub:'Atlas pédagogique : les mathématiques du programme LdGS (Duda)', warn:'Matériel éducatif indépendant et original. LdGS est une proposition ouverte, rédigée avec l’aide d’IA et sans relecture externe ; ce n’est pas de la physique établie. Non approuvé par l’auteur.',
   m1:'1 · Spin ½ : quatre défauts d’indice ½', m1d:'Champ de lignes (axe mineur) autour d’un hérisson, en coordonnée stéréographique. Théorème de la boule chevelue : les indices totalisent 2.', idx:'Indices (nord, sud, +x, −x)', sum:'Somme',
   m2:'2 · Astuce de la ceinture : 2π ne suffit pas, il faut 4π', m2d:'La matrice revient à 2π, mais le quaternion change de signe ; il ne revient qu’à 4π.', ang:'Angle', quat:'Quaternion', mat:'Matrice = identité', yes:'oui', no:'non',
-  stM:'Mathématiques standard', stP:'Identification LdGS : proposition (conditionnelle)', src:'Sources et remerciements' }
+  stM:'Mathématiques standard', stP:'Identification LdGS : proposition (conditionnelle)', src:'Sources et remerciements',
+  m3:'3 · Hérisson et loi de Gauss sur un réseau', m3d:'Directeur sur un réseau cubique : chaque cube porte une charge entière (angle solide de Berg–Lüscher). La charge dans la boîte égale le flux à travers son bord.', cen:'Position x du centre', anti:'anti-hérisson (charge −1)', qin:'Charge à l’intérieur', flx:'Flux au bord / 4π' }
 };
 const cmul = (a, b) => [a[0]*b[0] - a[1]*b[1], a[0]*b[1] + a[1]*b[0]];
 // q(w) = w (w^2 - 1): zeros at 0, +1, -1 and a simple pole-order excess at infinity
@@ -50,6 +53,33 @@ function belt(t, ax = [0, 0, 1]) {
   return { q, R };
 }
 const isIdentity = (R, tol = 1e-9) => R.every((row, i) => row.every((v, j) => Math.abs(v - (i === j ? 1 : 0)) < tol));
-const api = { i18n, lineAngle, e2At, indexAt, belt, isIdentity };
+// Berg–Lüscher: solid angle of the spherical triangle (a,b,c); a face = two triangles; cube charge = net flux / 4π
+function tri(a, b, c) { return 2 * Math.atan2(dot(a, cross(b, c)), 1 + dot(a, b) + dot(b, c) + dot(c, a)); }
+const FACE = [[[0,0,0],[0,1,0],[0,1,1],[0,0,1]], [[0,0,0],[0,0,1],[1,0,1],[1,0,0]], [[0,0,0],[1,0,0],[1,1,0],[0,1,0]]];
+function face(n, L, ax, i, j, k) {
+  const m = x => ((x % L) + L) % L, g = (a, b, c) => n[(m(a) * L + m(b)) * L + m(c)];
+  const [a, b, c, d] = FACE[ax].map(o => g(i + o[0], j + o[1], k + o[2]));
+  return tri(a, b, c) + tri(a, c, d);
+}
+// raw (unrounded) charge of every cube; n[(i*L+j)*L+k] = [x,y,z]; periodic: L^3 cubes, open: (L-1)^3
+function cubeCharges(n, L, periodic) {
+  const R = periodic ? L : L - 1, Q = [];
+  for (let i = 0; i < R; i++) for (let j = 0; j < R; j++) for (let k = 0; k < R; k++)
+    Q.push((face(n, L, 0, i+1, j, k) - face(n, L, 0, i, j, k) + face(n, L, 1, i, j+1, k) - face(n, L, 1, i, j, k) + face(n, L, 2, i, j, k+1) - face(n, L, 2, i, j, k)) / (4 * Math.PI));
+  return Q;
+}
+// outward flux / 4π through the boundary of an open box
+function boundaryFlux(n, L) {
+  let s = 0;
+  for (let a = 0; a < L - 1; a++) for (let b = 0; b < L - 1; b++)
+    s += face(n, L, 0, L-1, a, b) - face(n, L, 0, 0, a, b) + face(n, L, 1, a, L-1, b) - face(n, L, 1, a, 0, b) + face(n, L, 2, a, b, L-1) - face(n, L, 2, a, b, 0);
+  return s / (4 * Math.PI);
+}
+function hedgehog(L, c, sign) {
+  const n = [];
+  for (let i = 0; i < L; i++) for (let j = 0; j < L; j++) for (let k = 0; k < L; k++) n.push(unit([sign * (i - c[0]), sign * (j - c[1]), sign * (k - c[2])]));
+  return n;
+}
+const api = { i18n, lineAngle, e2At, indexAt, belt, isIdentity, tri, cubeCharges, boundaryFlux, hedgehog };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.LDGS = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -4,13 +4,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 */
 (function () {
 'use strict';
-const { i18n, lineAngle, indexAt, belt, isIdentity } = LDGS, $ = id => document.getElementById(id);
+const { i18n, lineAngle, indexAt, belt, isIdentity, cubeCharges, boundaryFlux, hedgehog } = LDGS, $ = id => document.getElementById(id);
 const sel = $('langSelect');
 function setLang(l) {
   const d = i18n[l]; document.documentElement.lang = l;
-  const map = { t_title:'title', t_sub:'sub', t_warn:'warn', t_m1:'m1', t_m1d:'m1d', t_idx:'idx', t_sum:'sum', t_m2:'m2', t_m2d:'m2d', t_ang:'ang', t_quat:'quat', t_mat:'mat', t_stM1:'stM', t_stP1:'stP', t_stM2:'stM', t_src:'src' };
+  const map = { t_title:'title', t_sub:'sub', t_warn:'warn', t_m1:'m1', t_m1d:'m1d', t_idx:'idx', t_sum:'sum', t_m2:'m2', t_m2d:'m2d', t_ang:'ang', t_quat:'quat', t_mat:'mat', t_stM1:'stM', t_stP1:'stP', t_stM2:'stM', t_src:'src', t_m3:'m3', t_m3d:'m3d', t_cen:'cen', t_anti:'anti', t_qin:'qin', t_flx:'flx', t_stM3:'stM', t_stP3:'stP' };
   for (const id in map) $(id).textContent = d[map[id]];
-  draw2();
+  draw2(); draw3();
 }
 function draw1() {
   const c = $('c1'), g = c.getContext('2d'), W = c.width, H = c.height, s = 80; g.clearRect(0, 0, W, H);
@@ -32,6 +32,21 @@ function draw2() {
   const l = i18n[sel.value]; $('o_ang').textContent = deg; $('o_q').textContent = q.map(v => v.toFixed(3)).join(', ');
   $('o_mat').textContent = isIdentity(R, 1e-6) ? l.yes : l.no;
 }
+function draw3() {
+  const L = 9, S = 44, O = 24, K = 4, sg = $('anti').checked ? -1 : 1, c = [+$('cx').value + 0.37, 4.13, 4.13];
+  const n = hedgehog(L, c, sg), Q = cubeCharges(n, L, false), g = $('c3').getContext('2d'); g.clearRect(0, 0, 400, 400);
+  for (let i = 0; i < L - 1; i++) for (let j = 0; j < L - 1; j++) {
+    const q = Math.round(Q[(i * (L - 1) + j) * (L - 1) + K]);
+    if (q) { g.fillStyle = q > 0 ? 'rgba(239,68,68,.5)' : 'rgba(59,130,246,.5)'; g.fillRect(O + i * S, O + (L - 2 - j) * S, S, S); }
+  }
+  g.strokeStyle = '#22c55e'; g.lineWidth = 1.5;
+  for (let i = 0; i < L; i++) for (let j = 0; j < L; j++) {
+    const v = n[(i * L + j) * L + K], px = O + i * S, py = O + (L - 1 - j) * S - 0;
+    g.beginPath(); g.moveTo(px, py); g.lineTo(px + 15 * v[0], py - 15 * v[1]); g.stroke();
+  }
+  $('o_qin').textContent = Q.reduce((a, b) => a + b, 0).toFixed(3); $('o_flx').textContent = boundaryFlux(n, L).toFixed(3);
+}
+$('cx').addEventListener('input', draw3); $('anti').addEventListener('change', draw3);
 sel.addEventListener('change', () => setLang(sel.value)); $('ang').addEventListener('input', draw2);
 draw1(); setLang('es');
 })();
