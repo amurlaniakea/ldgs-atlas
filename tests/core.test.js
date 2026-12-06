@@ -44,3 +44,29 @@ test('contraste con el código de Duda: mismas cargas por cubo en un campo aleat
   Q.forEach((q, i) => { assert.ok(Math.abs(q - f.Q[i]) < 1e-9, 'cubo ' + i); assert.ok(Math.abs(q - Math.round(q)) < 1e-9); });
   assert.ok(f.Q.some(q => q !== 0)); assert.ok(Math.abs(Q.reduce((a, b) => a + b, 0)) < 1e-9);
 });
+
+test('Q8: ij=k, ji=−k, i²=j²=k²=ijk=−1, centro {1,−1}, conmutador −1', () => {
+  const { qmul, qconj, Q8, q8Index } = require('../js/core.js'), P = (a, b) => q8Index(qmul(Q8[a], Q8[b]));
+  assert.strictEqual(P(2, 4), 6); assert.strictEqual(P(4, 2), 7);
+  for (const e of [2, 4, 6]) assert.strictEqual(P(e, e), 1);
+  assert.strictEqual(q8Index(qmul(qmul(Q8[2], Q8[4]), Q8[6])), 1);
+  const centro = Q8.map((_, a) => a).filter(a => Q8.every((_, b) => P(a, b) === P(b, a)));
+  assert.deepStrictEqual(centro, [0, 1]);
+  assert.strictEqual(q8Index(qmul(qmul(Q8[2], Q8[4]), qconj(qmul(Q8[4], Q8[2])))), 1);
+  for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) assert.ok(P(a, b) >= 0);
+});
+test('Q8 → SO(3): ±q dan la misma matriz, 8 elementos → 4 rotaciones de π, y es homomorfismo', () => {
+  const { qmul, quatToMatrix, Q8 } = require('../js/core.js'), M = Q8.map(quatToMatrix);
+  const mm = (A, B) => A.map(r => [0, 1, 2].map(j => r[0]*B[0][j] + r[1]*B[1][j] + r[2]*B[2][j]));
+  assert.strictEqual(new Set(M.map(m => JSON.stringify(m.map(r => r.map(v => Math.round(v)))))).size, 4);
+  for (let k = 0; k < 4; k++) M[2*k].forEach((r, i) => r.forEach((v, j) => assert.ok(Math.abs(v - M[2*k+1][i][j]) < 1e-9)));
+  for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) {
+    const L = quatToMatrix(qmul(Q8[a], Q8[b])), R = mm(M[a], M[b]);
+    L.forEach((r, i) => r.forEach((v, j) => assert.ok(Math.abs(v - R[i][j]) < 1e-9)));
+  }
+});
+test('contraste con el código de Duda: tabla de multiplicación de Q8 idéntica', () => {
+  const { qmul, Q8, q8Index } = require('../js/core.js'), f = require('./fixtures/duda_q8_table.json');
+  assert.deepStrictEqual(f.elems, Q8);
+  for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) assert.strictEqual(q8Index(qmul(Q8[a], Q8[b])), f.table[a][b]);
+});
