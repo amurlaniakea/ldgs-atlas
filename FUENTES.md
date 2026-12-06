@@ -5,6 +5,7 @@ Este atlas es un material didáctico **original**: no copia texto, figuras ni c�
 ## Inspiración directa
 - J. Duda, *The Standard Model and gravity as effective LdGS: toward a complete non-perturbative picture*, working paper (Zenodo, CC BY 4.0), registro https://zenodo.org/records/24055914 (v2.9); consultada también la v5.5 (5 dic 2026). Programa de investigación abierto, redactado con ayuda de IA y sin revisión externa; este repo no lo avala como física establecida y **no está avalado por el autor**.
 - J. Duda, *Framework for liquid crystal based particle models*, arXiv:2108.07896.
+- Página web de J. Duda: https://th.if.uj.edu.pl/~dudaj/ · su canal de vídeos: https://www.youtube.com/@DudaJarek
 
 - Módulo 3: la comprobación cruzada de `tests/fixtures/duda_charges_L4.json` son cargas por cubo calculadas con la función `charges()` de `director_ice3d.py` (código de Duda, v2.9, CC BY 4.0; campo aleatorio con semilla fija, L=4 periódico). Solo es un dato de prueba; el código del atlas es una reescritura propia en JS.
 

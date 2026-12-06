@@ -7,6 +7,7 @@ authors:
 title: "ldgs-atlas"
 version: "0.5.0"
 date-released: 2026-12-06
+doi: "10.5281/zenodo.24890704"
 license: "AGPL-3.0-or-later"
 repository-code: "https://github.com/amurlaniakea/ldgs-atlas"
 keywords:
